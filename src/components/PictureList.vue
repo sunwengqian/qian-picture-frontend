@@ -1,4 +1,5 @@
 <template>
+
   <div class="picture-list">
     <!-- 图片列表 -->
     <a-list
@@ -34,8 +35,8 @@
             <template v-if="showOp" #actions>
               <search-outlined @click="(e) => doSearch(picture, e)" />
               <share-alt-outlined @click="(e) => doShare(picture, e)" />
-              <edit-outlined @click="(e) => doEdit(picture, e)" />
-              <delete-outlined @click="(e) => doDelete(picture, e)" />
+              <edit-outlined v-if="canEdit" @click="(e) => doEdit(picture, e)" />
+              <delete-outlined v-if="canDelete" @click="(e) => doDelete(picture, e)" />
             </template>
 
 
@@ -61,6 +62,8 @@ interface Props {
   dataList?: API.PictureVO[]
   loading?: boolean
   showOp?: boolean
+  canEdit?: boolean
+  canDelete?: boolean
   onReload?: () => void
 }
 
@@ -68,7 +71,8 @@ const props = withDefaults(defineProps<Props>(), {
   dataList: () => [],
   loading: false,
   showOp: false,
-
+  canEdit: false,
+  canDelete: false,
 })
 
 
